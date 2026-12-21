@@ -1,0 +1,27 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' width='400' height='600'>
+<defs>
+<linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#1e3a8a'/><stop offset='1' stop-color='#0f172a'/></linearGradient>
+<linearGradient id='shade' x1='0' y1='0' x2='0' y2='1'>
+<stop offset='0' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#000' stop-opacity='0.92'/>
+</linearGradient>
+<filter id='blur' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='14'/></filter>
+<filter id='blur2' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='4'/></filter>
+</defs>
+<rect width='400' height='600' fill='#0b0b14'/>
+<rect width='400' height='600' fill='url(#bg)'/>
+<circle cx='200' cy='230' r='170' fill='#3b82f6' opacity='0.18' filter='url(#blur)'/>
+<g transform='translate(0 20)'>
+<rect x='40' y='190' width='320' height='170' rx='10' fill='#f8fafc'/>
+<rect x='40' y='190' width='320' height='170' rx='10' fill='#111827' opacity='0.04'/>
+<g transform='rotate(-8 200 150)'><rect x='30' y='110' width='340' height='44' rx='6' fill='#0f172a'/><polygon points='40,116 80,116 56,152 16,152' fill='#f8fafc'/><polygon points='92,116 132,116 108,152 68,152' fill='#0f172a'/><polygon points='144,116 184,116 160,152 120,152' fill='#f8fafc'/><polygon points='196,116 236,116 212,152 172,152' fill='#0f172a'/><polygon points='248,116 288,116 264,152 224,152' fill='#f8fafc'/><polygon points='300,116 340,116 316,152 276,152' fill='#0f172a'/><polygon points='352,116 392,116 368,152 328,152' fill='#f8fafc'/></g>
+<rect x='40' y='160' width='320' height='34' rx='6' fill='#0f172a'/>
+<g stroke='#f8fafc' stroke-width='3' opacity='0.9'><line x1='80' y1='160' x2='110' y2='194'/><line x1='140' y1='160' x2='170' y2='194'/><line x1='200' y1='160' x2='230' y2='194'/><line x1='260' y1='160' x2='290' y2='194'/><line x1='320' y1='160' x2='350' y2='194'/></g>
+<circle cx='200' cy='280' r='52' fill='#22c55e'/><path d='M174 280 L194 302 L228 258' stroke='#fff' stroke-width='12' fill='none' stroke-linecap='round' stroke-linejoin='round'/>
+</g>
+<rect x='0' y='330' width='400' height='270' fill='url(#shade)'/>
+<rect x='18' y='18' width='51' height='26' rx='13' fill='#2563eb'/>
+<text x='43.5' y='36' text-anchor='middle' font-family='Arial, sans-serif' font-weight='700' font-size='13' fill='#fff'>UJI</text>
+<text x='200' y='448' text-anchor='middle' font-family='Arial Black, Impact, Arial, sans-serif' font-weight='900' font-size='38' fill='#ffffff' letter-spacing='1'>FILM UJI</text><text x='200' y='492' text-anchor='middle' font-family='Arial Black, Impact, Arial, sans-serif' font-weight='900' font-size='38' fill='#ffffff' letter-spacing='1'>PRAKTIKUM</text>
+<text x='200' y='522' text-anchor='middle' font-family='Arial, sans-serif' font-style='italic' font-size='15' fill='#d6d3e8'>Menguji status PENDING, SUCCESS, FAILED</text>
+<rect x='1.5' y='1.5' width='397' height='597' rx='0' fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='3'/>
+</svg>
