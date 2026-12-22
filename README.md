@@ -1,58 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Cinetix
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi pemesanan tiket bioskop berbasis web. Dibuat dengan Laravel sebagai tugas kelompok mata kuliah Pemrograman Berbasis Kerangka Kerja.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Daftar film dengan pencarian judul dan filter status (sedang tayang / segera tayang), diurutkan berdasarkan rating
+- Halaman detail film beserta jadwal tayang
+- Registrasi, login, dan logout
+- Pemesanan tiket (harus login). Pesanan baru berstatus `PENDING` dan stok kursi langsung berkurang
+- Pembayaran: `PENDING` dapat menjadi `SUCCESS` (bayar) atau `FAILED` (batal). Saat `FAILED`, kursi dikembalikan dan total transaksi tetap tersimpan
+- Status `SUCCESS` dan `FAILED` bersifat final dan tidak dapat diubah lagi
+- E-ticket hanya tersedia untuk transaksi `SUCCESS`
+- Ringkasan "Nilai Transaksi Berhasil" hanya menjumlahkan transaksi `SUCCESS`
+- Dua peran: `admin` melihat semua transaksi, `user` hanya melihat transaksi miliknya sendiri
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3 atau lebih baru
+- Laravel 13
+- MySQL (lewat Laragon)
+- Blade untuk tampilan. Tidak ada build frontend, jadi **tidak perlu** `npm install` maupun `npm run dev`
 
-## Learning Laravel
+## Cara menjalankan di lokal (Laragon)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. Pastikan Laragon memakai PHP 8.3 atau lebih baru, lalu klik **Start All**.
+2. Clone repository ke folder `www` Laragon:
+   ```bash
+   cd C:\laragon\www
+   git clone https://github.com/USERNAME/cinetix.git
+   cd cinetix
+   ```
+3. Install dependensi:
+   ```bash
+   composer install
+   ```
+4. Salin file environment dan buat application key:
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
+5. Buat database kosong bernama `cinetix` lewat HeidiSQL atau phpMyAdmin (tombol **Database** di Laragon). Pengaturan default di `.env` memakai user `root` dengan password kosong.
+6. Buat tabel dan isi data contoh:
+   ```bash
+   php artisan migrate --seed
+   ```
+7. Jalankan server:
+   ```bash
+   php artisan serve
+   ```
+   Buka http://localhost:8000.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Untuk mengulang database dari awal (misalnya setelah ada migration baru dari anggota lain), jalankan:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan migrate:fresh --seed
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+> `migrate --seed` tidak dapat dijalankan dua kali karena email akun demo bersifat unik. Gunakan `migrate:fresh --seed` untuk mengulang.
 
-## Contributing
+## Akun demo
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Peran | Email | Password |
+|---|---|---|
+| Admin | admin@cinetix.test | password123 |
+| User | user@cinetix.test | password123 |
 
-## Code of Conduct
+Seeder juga membuat film contoh beserta jadwal tayangnya, termasuk "Film Uji Praktikum" (harga Rp12.000, stok 5 kursi) untuk menguji perubahan status transaksi.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Menjalankan test
 
-## Security Vulnerabilities
+```bash
+php artisan test
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Test pada `tests/Feature/TransactionCreateTest.php` mencakup alur pesanan: status awal `PENDING`, pengembalian kursi saat `FAILED`, status final yang tidak bisa diubah, dan akses e-ticket.
 
-## License
+## Struktur singkat
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+app/Http/Controllers/   AuthController, MovieController, TransactionController
+app/Models/             User, Movie, Showtime, Transaction, TransactionDetail
+database/migrations/    skema tabel
+database/seeders/       data contoh (akun demo, film, jadwal)
+resources/views/        tampilan Blade (auth, movies, transactions, layouts)
+routes/web.php          daftar route
+public/posters/         poster film (SVG), dicocokkan dengan judul film
+```
+
+## Alur kerja tim (Git)
+
+- Jangan bekerja langsung di `main`. Buat branch per fitur, misalnya `fitur/halaman-login`.
+- Jalankan `git pull` di `main` sebelum membuat branch baru.
+- Commit kecil dan sering, lalu `git push -u origin nama-branch`.
+- Gabungkan lewat Pull Request di GitHub, dan minta satu anggota lain mereview sebelum merge.
+- Jangan mengedit migration lama yang sudah di-push. Buat migration baru.
+- Jangan commit file `.env`. File ini berisi pengaturan lokal masing-masing.
+- Hindari dua orang mengedit file yang sama di waktu yang sama, terutama `TransactionController.php`.
