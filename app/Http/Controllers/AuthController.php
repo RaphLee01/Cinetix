@@ -27,7 +27,12 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended(route('home'));
+            $user = Auth::user();
+            $pesan = $user->role === 'admin'
+    ? 'Selamat datang, Admin! Siap memantau transaksi hari ini?'
+    : 'Selamat datang, ' . $user->name . '! Mau nonton film apa hari ini?';
+
+        return redirect()->intended(route('home'))->with('success', $pesan);
         }
 
         return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
