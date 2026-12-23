@@ -88,5 +88,8 @@
 
         @yield('content')
     </main>
+    <footer style="text-align:center; padding:24px; margin-top:40px; border-top:1px solid #2e2a47; color:#9d99b8; font-size:14px;">
+    &copy; {{ date('Y') }} CineTix.
+</footer>
 </body>
 </html>
