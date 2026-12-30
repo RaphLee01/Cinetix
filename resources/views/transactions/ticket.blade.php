@@ -20,11 +20,17 @@
         <p>Total dibayar: <strong>Rp{{ number_format($trx->transaction_total, 0, ',', '.') }}</strong></p>
         <p style='margin-top: 12px'><span class='badge b-SUCCESS'>SUCCESS</span></p>
     </div>
-    <p style='text-align: center; margin-top: 16px'>
+        <p class='no-print' style='text-align: center; margin-top: 16px'>
+        <button type='button' class='btn' onclick='window.print()'>Cetak / Download Tiket</button>
         <a href='{{ route('transactions.index') }}' class='btn btn-outline'>Kembali</a>
     </p>
 </div>
-
+<style>
+    @media print {
+        .navbar, footer, .alert, .no-print { display: none !important; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'></script>
 <script>
     new QRCode(document.getElementById('qrcode'), {
