@@ -25,7 +25,12 @@
         <a href='{{ route('transactions.index') }}' class='btn btn-outline'>Kembali</a>
     </p>
 </div>
-
+<style>
+    @media print {
+        .navbar, footer, .alert, .no-print { display: none !important; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
 <script src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'></script>
 <script>
     new QRCode(document.getElementById('qrcode'), {

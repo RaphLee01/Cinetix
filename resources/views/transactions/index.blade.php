@@ -39,7 +39,7 @@
                             @if ($t->transaction_status === 'PENDING')
                                 <div class='row'>
                                     <a href='{{ route('transactions.pay', $t->id) }}' class='btn btn-sm btn-green'>Bayar</a>
-                                    <form method='POST' action='{{ route('transactions.update-status', $t->id) }}'>
+                                    <form method='POST' action='{{ route('transactions.update-status', $t->id) }}' onsubmit="return confirm('Yakin mau batalkan pesanan ini?')">
                                         @csrf
                                         @method('PATCH')
                                         <input type='hidden' name='status' value='FAILED'>
